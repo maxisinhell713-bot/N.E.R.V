@@ -7,6 +7,39 @@ jobs:
       - uses: actions/checkout@v4
       - name: Descomprimir proyecto
         run: unzip -o "*.zip"
+      - name: Arreglar configuracion
+        run: |
+          cat > MAGI_APK_proyecto/android/build.gradle <<'EOF'
+          buildscript {
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+              dependencies {
+                  classpath 'com.android.tools.build:gradle:8.5.2'
+              }
+          }
+          allprojects {
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          EOF
+          cat > MAGI_APK_proyecto/android/app/build.gradle <<'EOF'
+          apply plugin: 'com.android.application'
+          android {
+              namespace 'com.nerv.magi'
+              compileSdk 34
+              defaultConfig {
+                  applicationId 'com.nerv.magi'
+                  minSdk 24
+                  targetSdk 34
+                  versionCode 1
+                  versionName '1.0'
+              }
+          }
+          EOF
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
