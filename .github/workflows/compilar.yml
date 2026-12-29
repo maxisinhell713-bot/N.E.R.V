@@ -6,7 +6,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Descomprimir proyecto
-        run: unzip -o "*.zip"
+        run: unzip -o "MAGI_x5f_APK_x5f_proyecto.zip"
+  
       - name: Arreglar configuracion
         run: |
           cat > MAGI_APK_proyecto/android/build.gradle <<'EOF'
